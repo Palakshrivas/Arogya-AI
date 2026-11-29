@@ -1,0 +1,9 @@
+# Local configuration overrides (DO NOT commit application-local.properties)
+# Copy this file to application-local.properties and fill in your values.
+
+JWT_SECRET=change-me-to-a-long-random-string-at-least-64-chars
+DB_PASSWORD=your-mysql-password
+
+# Note: The first ADMIN is created from these on startup if no admin exists.
+# app.admin.email=admin@example.com
+# app.admin.password=choose-a-strong-password
