@@ -1,6 +1,8 @@
 package backend.backend.entity;
 
 import jakarta.persistence.*;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDateTime;
 
 @Entity
@@ -62,7 +64,9 @@ public class Progress {
 
         accuracy = attempted == 0
                 ? 0.0
-                : (correct * 100.0) / attempted;
+                : BigDecimal.valueOf((correct * 100.0) / attempted)
+                        .setScale(2, RoundingMode.HALF_UP)
+                        .doubleValue();
 
         if (lastUpdated == null) {
             lastUpdated = LocalDateTime.now();

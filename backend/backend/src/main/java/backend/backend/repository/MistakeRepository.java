@@ -24,4 +24,9 @@ public interface MistakeRepository extends JpaRepository<Mistake, Long> {
             Long userId,
             Long questionId
     );
+
+    Optional<Mistake> findByUserIdAndQuestionId(
+            Long userId,
+            Long questionId
+    );
 }

@@ -1,6 +1,5 @@
 package backend.backend.service;
 
-import backend.backend.dto.ProgressRequest;
 import backend.backend.dto.ProgressResponse;
 import backend.backend.entity.Progress;
 import backend.backend.entity.User;
@@ -24,46 +23,9 @@ public class ProgressService {
         this.userRepository = userRepository;
     }
 
-    public ProgressResponse saveOrUpdate(
-            String email,
-            ProgressRequest request
-    ) {
-
-        User user = getUser(email);
-
-        Progress progress = progressRepository
-                .findByUserIdAndSubjectIgnoreCaseAndExamIgnoreCase(
-                        user.getId(),
-                        request.getSubject(),
-                        request.getExam()
-                )
-                .orElseGet(Progress::new);
-
-        progress.setUser(user);
-        progress.setSubject(request.getSubject());
-        progress.setExam(request.getExam().toUpperCase());
-        progress.setQuestionsAttempted(
-                request.getQuestionsAttempted()
-        );
-        progress.setCorrectAnswers(
-                request.getCorrectAnswers()
-        );
-        progress.setIncorrectAnswers(
-                request.getIncorrectAnswers()
-        );
-        progress.setStudyTimeMinutes(
-                request.getStudyTimeMinutes()
-        );
-
-        return toResponse(
-                progressRepository.save(progress)
-        );
-    }
-
     public List<ProgressResponse> getAll(
             String email
     ) {
-
         User user = getUser(email);
 
         return progressRepository
@@ -78,7 +40,6 @@ public class ProgressService {
             String subject,
             String exam
     ) {
-
         User user = getUser(email);
 
         Progress progress = progressRepository
@@ -95,7 +56,6 @@ public class ProgressService {
     }
 
     private User getUser(String email) {
-
         return userRepository
                 .findByEmail(email)
                 .orElseThrow(() ->
@@ -106,7 +66,6 @@ public class ProgressService {
     private ProgressResponse toResponse(
             Progress progress
     ) {
-
         return new ProgressResponse(
                 progress.getId(),
                 progress.getSubject(),
